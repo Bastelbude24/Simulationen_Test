@@ -671,7 +671,7 @@ html.teach .step .sol{display:block}
       <div class="steps" style="margin-top:0">
         <div class="step"><div class="lbl">A · Klicks unterscheiden</div><div class="prose task" data-text="2:Schritt 1"><p>Untersucht zunächst den Einfluss des Ein- und Ausschaltens des Lichts auf den Detektor. Untersucht zudem den Einfluss von Abdecken des Detektors auf die Zählrate. Fasst eure Beobachtungen zusammen.</p></div>
           <textarea data-save="s2-1" data-req data-q="Lassen sich Klicks durch Licht erkennen?"></textarea></div>
-        <div class="step"><div class="lbl">B · Herkunft der Klicks</div><div class="prose task" data-text="2:Schritt 2"><p>Setzt jetzt den Haken bei <b>Herkunft der Klicks anzeigen</b>. Das Diagramm zeigt für die letzten 20 Klicks, ob sie durch Licht ausgelöst wurden oder Dunkelklicks sind. Ermittelt, wie viele der 20 Klicks durch Licht ausgelöst sind.</p></div>
+        <div class="step"><div class="lbl">B · Herkunft der Klicks</div><div class="prose task" data-text="2:Schritt 2"><p>Schaltet das Licht an und lasst den Detektor aufgedeckt. Setzt jetzt den Haken bei <b>Herkunft der Klicks anzeigen</b>. Das Diagramm zeigt für die letzten 20 Klicks, ob sie durch Licht ausgelöst wurden oder Dunkelklicks sind. Ermittelt, wie viele der 20 Klicks durch Licht ausgelöst sind.</p></div>
           <textarea data-save="s2-2" data-req data-q="Zahl der Dunkelklicks unter den letzten 20 Klicks"></textarea></div>
         <div class="step"><div class="lbl">C · Ohne Licht</div><div class="prose task" data-text="2:Schritt 3"><p>Schaltet das Licht aus oder deckt den Detektor ab. Beschreibt, was der Zähler anzeigt und benennt die Ursache der Klicks.</p></div>
           <textarea data-save="s2-3" data-req data-q="Zähler und Farbe der Klicks ohne Licht"></textarea></div>
@@ -685,12 +685,12 @@ html.teach .step .sol{display:block}
 <section class="page" id="k2-erk" data-ch="2" data-name="Erklären und Prüfen">
   <div class="narrow steps">
     <div class="card prose" data-text="2:Erklären"><p>Detektoren klicken auch, wenn kein Licht auf sie fällt, ausgelöst durch Wärme im Detektor. Diese Klicks heißen <b>Dunkelklicks</b>, ihre Zählrate heißt <b>Dunkelzählrate</b>. Dunkelklicks treten zufällig auf und sehen genauso aus wie Klicks, die durch Licht ausgelöst werden.</p>
-<p>Ein einzelner Detektor kann deshalb nicht unterscheiden, ob ein Klick durch Licht ausgelöst wurde oder ein Dunkelklick ist. Die Tabelle vergleicht die gemessenen Dunkelzählraten von drei verschiedenen Detektoren im foeXlab:</p>
+<p>Ein einzelner Detektor kann deshalb nicht unterscheiden, ob ein Klick durch Licht ausgelöst wurde oder ein Dunkelklick ist. Die Tabelle vergleicht die gemessenen Dunkelzählraten einer Beispielmessung von drei verschiedenen Detektoren im foeXlab. Im Mittel wurde folgendes gemessen:</p>
 <div class="tablewrap"><table><thead><tr><th>Detektor</th><th>A</th><th>B</th><th>C</th></tr></thead><tbody><tr><td>Dunkelzählrate in 1/s</td><td>561</td><td>594</td><td>901</td></tr></tbody></table></div></div>
     <div class="step" data-flag="quiz-s2q1"><div class="lbl">Frage 1</div><div class="quiz" data-quiz="s2q1" data-text="2:Frage 1"><p>Kann man einem einzelnen Klick ansehen, ob er durch Licht ausgelöst wurde oder ein Dunkelklick ist?</p>
 <ul><li>Ja, Dunkelklicks sind kleiner.</li><li>Nein, beide sehen gleich aus. (richtig)</li><li>Ja, sie kommen regelmäßig.</li></ul>
 <p>Bei richtiger Antwort: Richtig. Deshalb braucht man ein weiteres Kriterium, um Klicks durch Licht und Dunkelklicks zu trennen.</p></div></div>
-    <div class="step" data-flag="quiz-s2q2"><div class="lbl">Frage 2</div><div class="quiz" data-quiz="s2q2" data-text="2:Frage 2"><p>Detektor C hat eine Dunkelzählrate von 901 pro Sekunde. Wie viele Dunkelklicks erwartet ihr in 10 s?</p>
+    <div class="step" data-flag="quiz-s2q2"><div class="lbl">Frage 2</div><div class="quiz" data-quiz="s2q2" data-text="2:Frage 2"><p>Detektor C hat eine mittlere Dunkelzählrate von 901 pro Sekunde. Wie viele Dunkelklicks erwartet ihr in 10 s?</p>
 <ul><li>etwa 90</li><li>etwa 901</li><li>etwa 9000 (richtig)</li></ul>
 <p>Bei richtiger Antwort: Richtig. 901 pro Sekunde · 10 s ≈ 9000 Dunkelklicks.</p></div></div>
     <div class="step" data-flag="quiz-s2q3"><div class="lbl">Frage 3</div><div class="quiz" data-quiz="s2q3" data-text="2:Frage 3"><p>Besitzt jeder Detektor dieselbe Dunkelzählrate?</p>
@@ -769,7 +769,7 @@ html.teach .step .sol{display:block}
     </div></div>
     <div class="col">
       <div class="lead prose" data-text="4:Entdecken"><p>In Kapitel 3 habt ihr gesehen: Eine Koinzidenzmessung macht zufällige Koinzidenzen selten, aber nicht unmöglich. Damit Koinzidenzen ein Signal anzeigen, müssen zwei Detektoren deutlich häufiger koinzident ansprechen, als es der Zufall ergibt.</p>
-<p>In der Simulation fällt Laserlicht auf einen <b>BBO-Kristall</b>. Hinter dem Kristall stehen zwei Detektoren A und B.</p></div>
+<p>In der Simulation fällt Laserlicht auf einen doppelbrechenden <b>BBO-Kristall</b>. Hinter dem Kristall stehen zwei Detektoren A und B.</p></div>
       <div class="steps" style="margin-top:0">
         <div class="step">
           <div class="lbl">Koinzidenzen mit dem BBO-Kristall</div>
