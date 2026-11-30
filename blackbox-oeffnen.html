@@ -921,6 +921,8 @@ html.teach .step .sol{display:block}
         <textarea data-save="s6-hyp" data-req data-q="Vorhersage: ABC-Koinzidenzen mit dem BBO-Kristall"></textarea></div>
       <div class="step" data-lock data-btn="Vorhersage festhalten"><div class="lbl">Vorhersage 2 · Mit Glasscheibe</div><div class="prose task" data-text="6:Vorhersage 2"><p>Ersetzt man den BBO-Kristall durch eine Glasscheibe, streut sie das Laserlicht einfach zu Detektor A und zum Strahlteiler. Das ist klassisches Licht, wie es das Wellenmodell beschreibt. Stellt eine Vorhersage auf, wie viele ABC-Koinzidenzen ihr dann erwartet, und begründet sie.</p></div>
         <textarea data-save="s6-klass" data-req data-q="Vorhersage: ABC-Koinzidenzen mit einer Glasscheibe (klassisches Licht)"></textarea></div>
+      <div class="step endcard"><div class="lbl">Vor dem Besuch</div><div class="prose" data-text="8:Vor dem Besuch"><p>Ihr habt die Vorbereitung abgeschlossen. Sichert eure Ergebnisse jetzt als PDF. Kapitel 7 bearbeitet ihr im foeXlab. Bringt dazu dieses Gerät mit.</p></div>
+        <div class="row" style="margin-top:12px"><button class="btn action" data-toende>Ergebnisse als PDF sichern</button></div></div>
     </div>
   </div>
 </section>
@@ -978,7 +980,7 @@ html.teach .step .sol{display:block}
 <section class="page" id="ende" data-ch="8" data-name="Alles sichern">
   <div class="narrow">
     <div class="noprint">
-      <div class="prose lead" data-text="8:Einleitung"><p>Hier stehen alle eure Antworten und Fotos. Tragt eure Namen ein und speichert alles als PDF.</p>
+      <div class="prose lead" data-text="8:Einleitung"><p>Hier stehen alle eure bisherigen Antworten und Fotos. Tragt eure Namen ein und speichert alles als PDF. Das geht nach Kapitel 6 und noch einmal nach Kapitel 7.</p>
 <ol><li>Tippt auf <b>PDF erstellen</b> und wartet einen Moment.</li><li>Tippt auf <b>Teilen</b> und wählt Goodnotes oder „In Dateien sichern“. Alternativ lädt <b>Herunterladen</b> die PDF-Datei direkt.</li></ol>
 <div class="note">Falls das nicht klappt, tippt auf <b>Drucken</b>. Im Druckfenster wählt ihr oben „Teilen“ (bzw. „Als PDF sichern“) und dann Goodnotes oder Dateien.</div></div>
       <label class="lbl" for="names">Namen der Gruppe</label>
@@ -1152,6 +1154,7 @@ document.addEventListener('click', e => {
   const d = e.target.closest('.dots button'); if (d && !d.disabled) show(PAGES[+d.dataset.i]);
   const c = e.target.closest('#chapters button[data-ch]');
   if (c && !c.disabled) show(c.dataset.ch === 'L' ? $('lehrkraft') : PAGES.find(p => p.dataset.ch === c.dataset.ch));
+  if (e.target.closest('[data-toende]') && !BUSY) show($('ende'));   // PDF schon nach Kapitel 6 (Moritz 30.11.2026)
 });
 
 const shown = new Set();
@@ -1185,7 +1188,9 @@ function render(entering = false) {
     `<button data-i="${i}" aria-current="${p === pg}" ${i > S.max && !TEACH ? 'disabled' : ''} title="${p.dataset.name}">${k + 1}</button>`).join('');
   document.querySelectorAll('#chapters button[data-ch]').forEach(b => {
     const first = PAGES.findIndex(p => p.dataset.ch === b.dataset.ch);
-    b.disabled = BUSY || (b.dataset.ch !== 'L' && first > S.max && !TEACH);
+    // „Alles sichern“ ist frei, sobald Kapitel 6 erledigt ist (Pause vor dem Laborbesuch, Moritz 30.11.2026)
+    const pre = b.dataset.ch === '8' ? PAGES.findIndex(p => p.dataset.ch === '7') : first;
+    b.disabled = BUSY || (b.dataset.ch !== 'L' && pre > S.max && !TEACH);
     b.setAttribute('aria-current', b.dataset.ch === pg.dataset.ch);
   });
   DEF[pg.id]?.render?.();
