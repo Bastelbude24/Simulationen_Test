@@ -11,3 +11,7 @@ Lernumgebung des foeXlab (Leibniz Universität Hannover) für den Kurs „Mach-Z
 ## MZI: Aufbau und Justage
 
 `aufbau/index.html`: Lernumgebung zum klassischen Teil des Kurses (Wiederholung, Bauteile, Schema per Drag and Drop, Fehlerquellen, Materialliste, Aufbau mit Video oder Anleitung, Vergleich der Interferenzmuster). Sie wird aus dem Quellordner „MZI Aufbau“ erzeugt (`MZI_Aufbau_Lernumgebung.html`), ebenfalls ohne Rotis. Das Aufbauvideo ist eingebettet, daher ist die Datei etwa 36 MB groß.
+
+## MZI-Kurs mit Brechungsindex
+
+`brechungsindex/index.html`: MZI-Kurs (Stand v3) mit zusätzlichem Kapitel „Brechungsindex“ vor dem Quantenradierer: Licht im Medium (Animation), Messprinzip mit Küvette und Pumpe, eigene Messung mit Auswahl der Fit-Funktion und Berechnung von n für Luft. Erzeugt aus dem Quellordner „MZI Kurs mit Brechungsindex und QR“ (`MZI_Kurs_Brechungsindex.html`), das Aufbauvideo ist für GitHub verkleinert.
